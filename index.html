@@ -1,543 +1,593 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ISHG 2026 - Indian Society of Human Genetics</title>
-    <meta name="description" content="50th Annual Conference of the Indian Society of Human Genetics">
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <!-- Font Awesome -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        primary: '#1e3a8a', // Deep Blue
-                        secondary: '#2563eb', // Brighter Blue
-                        accent: '#f59e0b', // Amber
-                        light: '#f3f4f6',
-                        dark: '#0f172a',
-                    },
-                    fontFamily: {
-                        sans: ['Poppins', 'sans-serif'],
-                    },
-                    animation: {
-                        'slideDown': 'slideDown 0.3s ease-out forwards',
-                        'fadeIn': 'fadeIn 0.5s ease-in-out forwards',
-                    },
-                    keyframes: {
-                        slideDown: {
-                            '0%': { opacity: '0', transform: 'translateY(-10px)' },
-                            '100%': { opacity: '1', transform: 'translateY(0)' },
-                        },
-                        fadeIn: {
-                            '0%': { opacity: '0', transform: 'translateY(10px)' },
-                            '100%': { opacity: '1', transform: 'translateY(0)' },
-                        }
-                    }
-                }
-            }
-        }
-    </script>
     <style>
-        /* General Resets and Utilities */
-        body { font-family: 'Poppins', sans-serif; }
-        
-        /* Sticky Header Offset for Anchor Links */
-        html { scroll-padding-top: 100px; }
-
-        .bg-pattern {
-            background-color: #1e3a8a;
-            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        /* Custom Branding Colors */
+        :root {
+            --ishg-primary: #1e3a8a; /* Deep Blue */
+            --ishg-secondary: #2563eb; /* Brighter Blue */
+            --ishg-accent: #f59e0b; /* Amber */
+            --ishg-dark: #0f172a;
         }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f8f9fa;
+        }
+
+        /* Utility classes for custom colors */
+        .text-primary-custom { color: var(--ishg-primary) !important; }
+        .bg-primary-custom { background-color: var(--ishg-primary) !important; }
+        .text-accent { color: var(--ishg-accent) !important; }
+        .bg-accent { background-color: var(--ishg-accent) !important; }
         
-        .hero-bg {
-            /* High Quality DNA/Medical Research Background */
+        .btn-custom {
+            background-color: var(--ishg-accent);
+            color: #000;
+            font-weight: 700;
+            border: none;
+        }
+        .btn-custom:hover {
+            background-color: #d98600;
+            color: #000;
+        }
+
+        .btn-outline-light-custom {
+            border: 2px solid rgba(255,255,255,0.5);
+            color: white;
+            font-weight: 600;
+        }
+        .btn-outline-light-custom:hover {
+            background-color: rgba(255,255,255,0.2);
+            color: white;
+        }
+
+        /* Top Bar */
+        .top-bar {
+            background-color: var(--ishg-dark);
+            color: white;
+            font-size: 0.85rem;
+            border-bottom: 1px solid #333;
+        }
+
+        /* Navbar */
+        .navbar {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+        }
+        .nav-link {
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            color: #6c757d;
+            margin-right: 15px;
+        }
+        .nav-link.active, .nav-link:hover {
+            color: var(--ishg-primary) !important;
+        }
+        .nav-link.active {
+            border-bottom: 2px solid var(--ishg-primary);
+        }
+
+        /* Hero Section */
+        .hero-section {
             background: linear-gradient(rgba(15, 23, 42, 0.85), rgba(30, 58, 138, 0.8)), url('https://images.unsplash.com/photo-1532094349884-543bc11b234d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');
             background-size: cover;
             background-position: center;
             background-attachment: fixed;
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
         }
-
-        /* Mobile specific adjustments for fixed background */
         @media (max-width: 768px) {
-            .hero-bg { background-attachment: scroll; }
+            .hero-section { background-attachment: scroll; }
         }
 
-        .section-fade { animation: fadeIn 0.5s ease-in-out; }
-        .hidden-section { display: none; }
+        /* Section Styling */
+        .page-section {
+            padding-top: 80px; /* Offset for fixed navbar */
+            animation: fadeIn 0.6s ease-out;
+        }
+        .section-header {
+            background-color: var(--ishg-primary);
+            color: white;
+            padding: 4rem 0;
+            margin-bottom: 3rem;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        /* Cards and interactive elements */
+        .hover-card {
+            transition: transform 0.3s;
+            border: none;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+        .hover-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+        }
+
+        .tab-button {
+            border: none;
+            background: none;
+            padding: 15px 30px;
+            font-weight: bold;
+            color: #6c757d;
+            border-bottom: 3px solid transparent;
+        }
+        .tab-button.active {
+            color: var(--ishg-primary);
+            border-bottom: 3px solid var(--ishg-primary);
+            background-color: #f0f7ff;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--ishg-dark);
+            color: white;
+            padding-top: 4rem;
+            padding-bottom: 2rem;
+            border-top: 1px solid #333;
+        }
+        footer a { color: #aaa; text-decoration: none; }
+        footer a:hover { color: white; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
         
-        /* Modal Transitions */
-        .modal { transition: opacity 0.3s ease-in-out, visibility 0.3s; opacity: 0; visibility: hidden; pointer-events: none; }
-        .modal.active { opacity: 1; visibility: visible; pointer-events: auto; }
-        .modal-content { transform: scale(0.95); transition: transform 0.3s ease-in-out; }
-        .modal.active .modal-content { transform: scale(1); }
+        /* Hide sections initially */
+        .d-none-section { display: none; }
     </style>
 </head>
-<body class="bg-gray-50 text-gray-800 flex flex-col min-h-screen">
+<body class="d-flex flex-column min-vh-100">
 
     <!-- Top Bar -->
-    <div class="bg-dark text-white text-xs py-2 hidden md:block border-b border-gray-800">
-        <div class="container mx-auto px-4 flex justify-between items-center">
-            <div class="flex items-center space-x-4">
-                <span><i class="far fa-clock text-accent mr-1"></i> Feb 05-07, 2026</span>
-                <span class="text-gray-600">|</span>
-                <span><i class="fas fa-map-marker-alt text-accent mr-1"></i> Chandigarh, India</span>
+    <div class="top-bar py-2 d-none d-md-block">
+        <div class="container d-flex justify-content-between align-items-center">
+            <div>
+                <span class="me-3"><i class="far fa-clock text-accent me-1"></i> Feb 05-07, 2026</span>
+                <span class="text-secondary mx-2">|</span>
+                <span><i class="fas fa-map-marker-alt text-accent me-1"></i> Chandigarh, India</span>
             </div>
-            <div class="flex items-center space-x-4">
-                <span id="top-timer" class="text-accent font-semibold font-mono">Loading timer...</span>
-                <span class="text-gray-600">|</span>
-                <button onclick="toggleModal('login-modal')" class="hover:text-accent transition flex items-center"><i class="fas fa-sign-in-alt mr-1"></i> Login</button>
-                <span class="text-gray-600">|</span>
-                <button onclick="toggleModal('register-modal')" class="bg-accent text-dark px-3 py-0.5 rounded font-bold hover:bg-yellow-400 transition">Register</button>
+            <div class="d-flex align-items-center">
+                <span id="top-timer" class="text-accent fw-bold font-monospace me-3">Loading timer...</span>
+                <span class="text-secondary mx-2">|</span>
+                <button class="btn btn-link text-white text-decoration-none btn-sm" data-bs-toggle="modal" data-bs-target="#loginModal">
+                    <i class="fas fa-sign-in-alt me-1"></i> Login
+                </button>
+                <span class="text-secondary mx-2">|</span>
+                <button class="btn btn-warning btn-sm fw-bold rounded-pill px-3 ms-2" data-bs-toggle="modal" data-bs-target="#registerModal">Register</button>
             </div>
         </div>
     </div>
 
-    <!-- Header / Navigation -->
-    <header class="bg-white shadow-md sticky top-0 z-40 backdrop-blur-md bg-opacity-95">
-        <div class="container mx-auto px-4">
-            <div class="flex justify-between items-center h-20">
-                <!-- Logo -->
-                <div class="flex items-center space-x-3 cursor-pointer group" onclick="showSection('home')">
-                    <div class="bg-primary text-white p-2 rounded-lg font-bold text-2xl shadow-lg group-hover:bg-secondary transition">ISHG</div>
-                    <div class="flex flex-col leading-tight">
-                        <span class="text-primary font-bold text-xl group-hover:text-secondary transition">2026</span>
-                        <span class="text-[10px] text-gray-500 font-bold tracking-widest uppercase">Indian Society of Human Genetics</span>
-                    </div>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="#" onclick="showSection('home')">
+                <div class="bg-primary-custom text-white p-2 rounded fw-bold me-2">ISHG</div>
+                <div class="d-flex flex-column" style="line-height: 1;">
+                    <span class="text-primary-custom fw-bold fs-5">2026</span>
+                    <span class="text-muted text-uppercase" style="font-size: 0.65rem; font-weight: 700; letter-spacing: 1px;">Indian Society of Human Genetics</span>
                 </div>
-
-                <!-- Desktop Menu -->
-                <nav class="hidden lg:flex space-x-6 text-sm font-semibold uppercase tracking-wide">
-                    <button onclick="showSection('home')" class="nav-link text-primary border-b-2 border-primary pb-1" id="nav-home">Home</button>
-                    <button onclick="showSection('program')" class="nav-link text-gray-500 hover:text-primary transition" id="nav-program">Program</button>
-                    <button onclick="showSection('abstracts')" class="nav-link text-gray-500 hover:text-primary transition" id="nav-abstracts">Abstracts</button>
-                    <button onclick="showSection('registration')" class="nav-link text-gray-500 hover:text-primary transition" id="nav-registration">Registration</button>
-                    <button onclick="showSection('sponsorship')" class="nav-link text-gray-500 hover:text-primary transition" id="nav-sponsorship">Sponsorship</button>
-                    <button onclick="showSection('information')" class="nav-link text-gray-500 hover:text-primary transition" id="nav-information">Info</button>
-                </nav>
-
-                <!-- Mobile Menu Button -->
-                <button class="lg:hidden text-gray-600 focus:outline-none hover:text-primary p-2" onclick="toggleMobileMenu()">
-                    <i class="fas fa-bars text-2xl"></i>
-                </button>
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav align-items-center">
+                    <li class="nav-item"><a class="nav-link active" id="nav-home" href="#" onclick="showSection('home')">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" id="nav-program" href="#" onclick="showSection('program')">Program</a></li>
+                    <li class="nav-item"><a class="nav-link" id="nav-abstracts" href="#" onclick="showSection('abstracts')">Abstracts</a></li>
+                    <li class="nav-item"><a class="nav-link" id="nav-registration" href="#" onclick="showSection('registration')">Registration</a></li>
+                    <li class="nav-item"><a class="nav-link" id="nav-sponsorship" href="#" onclick="showSection('sponsorship')">Sponsors</a></li>
+                    <li class="nav-item"><a class="nav-link" id="nav-information" href="#" onclick="showSection('information')">Info</a></li>
+                    <!-- Mobile only buttons -->
+                    <li class="nav-item d-lg-none mt-3">
+                        <div class="d-grid gap-2">
+                            <button class="btn btn-light" data-bs-toggle="modal" data-bs-target="#loginModal">Login</button>
+                            <button class="btn btn-primary-custom" data-bs-toggle="modal" data-bs-target="#registerModal">Register</button>
+                        </div>
+                    </li>
+                </ul>
             </div>
         </div>
-        
-        <!-- Mobile Menu Dropdown -->
-        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-gray-100 p-4 shadow-xl absolute w-full z-50 animate-slideDown origin-top">
-            <div class="flex flex-col space-y-3">
-                <button onclick="showSection('home'); toggleMobileMenu()" class="text-left text-gray-700 hover:text-primary font-medium p-3 hover:bg-gray-50 rounded transition">Welcome</button>
-                <button onclick="showSection('program'); toggleMobileMenu()" class="text-left text-gray-700 hover:text-primary font-medium p-3 hover:bg-gray-50 rounded transition">Program</button>
-                <button onclick="showSection('abstracts'); toggleMobileMenu()" class="text-left text-gray-700 hover:text-primary font-medium p-3 hover:bg-gray-50 rounded transition">Abstracts</button>
-                <button onclick="showSection('registration'); toggleMobileMenu()" class="text-left text-primary font-bold p-3 bg-blue-50 rounded transition">Registration</button>
-                <button onclick="showSection('sponsorship'); toggleMobileMenu()" class="text-left text-gray-700 hover:text-primary font-medium p-3 hover:bg-gray-50 rounded transition">Sponsorship</button>
-                <button onclick="showSection('information'); toggleMobileMenu()" class="text-left text-gray-700 hover:text-primary font-medium p-3 hover:bg-gray-50 rounded transition">Information</button>
-                <div class="pt-4 border-t border-gray-100 flex gap-4">
-                    <button onclick="toggleModal('login-modal'); toggleMobileMenu()" class="bg-gray-100 text-gray-700 px-4 py-3 rounded text-sm w-full font-bold hover:bg-gray-200 transition">Login</button>
-                    <button onclick="toggleModal('register-modal'); toggleMobileMenu()" class="bg-primary text-white px-4 py-3 rounded text-sm w-full shadow-lg font-bold hover:bg-blue-700 transition">Register</button>
-                </div>
-            </div>
-        </div>
-    </header>
-
-    <!-- CONTENT SECTIONS -->
+    </nav>
 
     <!-- 1. HOME SECTION -->
-    <div id="home" class="page-section section-fade">
-        <!-- Hero -->
-        <div class="hero-bg text-white py-32 md:py-48 relative overflow-hidden flex items-center min-h-[80vh] md:min-h-[90vh]">
-            <div class="absolute inset-0 bg-black opacity-40"></div>
-            <div class="container mx-auto px-4 text-center relative z-10">
-                <span class="bg-accent text-dark text-xs font-bold px-4 py-1.5 rounded-full uppercase tracking-widest mb-6 inline-block shadow-lg animate-bounce">Feb 05-07, 2026</span>
-                <h1 class="text-5xl md:text-7xl font-bold mb-6 leading-tight drop-shadow-lg">
+    <div id="home" class="page-section pt-0">
+        <div class="hero-section text-center">
+            <div class="container">
+                <span class="badge bg-accent text-dark rounded-pill px-4 py-2 mb-4 text-uppercase tracking-wide shadow animate__animated animate__bounce">Feb 05-07, 2026</span>
+                <h1 class="display-3 fw-bold mb-4">
                     Decoding Life <br> 
-                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-300 to-purple-400">Transforming Health</span>
+                    <span style="background: -webkit-linear-gradient(left, #93c5fd, #c084fc); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Transforming Health</span>
                 </h1>
-                <p class="text-xl md:text-2xl text-gray-200 mb-10 max-w-3xl mx-auto font-light drop-shadow-md">
+                <p class="lead text-light mb-5 mx-auto" style="max-width: 700px;">
                     50th Annual Conference of the Indian Society of Human Genetics<br>
-                    <span class="text-accent font-medium mt-2 block text-lg">Chandigarh, India</span>
+                    <span class="text-accent fw-bold mt-2 d-block fs-5">Chandigarh, India</span>
                 </p>
-                <div class="flex flex-col md:flex-row justify-center gap-6">
-                    <button onclick="toggleModal('register-modal')" class="bg-accent hover:bg-yellow-400 text-dark font-bold py-4 px-10 rounded-full shadow-xl transition transform hover:scale-105 flex items-center justify-center">
-                        <i class="fas fa-ticket-alt mr-2"></i> Register Now
+                
+                <div class="d-flex flex-column flex-md-row justify-content-center gap-3 mb-5">
+                    <button class="btn btn-custom btn-lg rounded-pill px-5 py-3 shadow" data-bs-toggle="modal" data-bs-target="#registerModal">
+                        <i class="fas fa-ticket-alt me-2"></i> Register Now
                     </button>
-                    <button onclick="showSection('program')" class="bg-white/10 backdrop-blur-md border border-white/30 hover:bg-white/20 text-white font-bold py-4 px-10 rounded-full transition flex items-center justify-center">
-                        <i class="fas fa-calendar-alt mr-2"></i> View Program
+                    <button onclick="showSection('program')" class="btn btn-outline-light-custom btn-lg rounded-pill px-5 py-3">
+                        <i class="fas fa-calendar-alt me-2"></i> View Program
                     </button>
                 </div>
-                
+
                 <!-- Countdown -->
-                <div class="mt-16 bg-black/30 backdrop-blur-sm p-6 rounded-2xl inline-flex flex-wrap justify-center gap-6 md:gap-12 border border-white/10">
-                    <div class="text-center min-w-[80px]">
-                        <div id="days" class="text-4xl md:text-5xl font-bold text-white mb-1">00</div>
-                        <div class="text-[10px] uppercase text-gray-300 tracking-widest">Days</div>
+                <div class="d-inline-flex flex-wrap justify-content-center gap-4 p-4 rounded-4" style="background: rgba(0,0,0,0.4); backdrop-filter: blur(5px); border: 1px solid rgba(255,255,255,0.1);">
+                    <div class="text-center" style="min-width: 80px;">
+                        <div id="days" class="display-6 fw-bold">00</div>
+                        <div class="small text-uppercase text-white-50" style="letter-spacing: 1px;">Days</div>
                     </div>
-                    <div class="text-center min-w-[80px]">
-                        <div id="hours" class="text-4xl md:text-5xl font-bold text-white mb-1">00</div>
-                        <div class="text-[10px] uppercase text-gray-300 tracking-widest">Hours</div>
+                    <div class="text-center" style="min-width: 80px;">
+                        <div id="hours" class="display-6 fw-bold">00</div>
+                        <div class="small text-uppercase text-white-50" style="letter-spacing: 1px;">Hours</div>
                     </div>
-                    <div class="text-center min-w-[80px]">
-                        <div id="minutes" class="text-4xl md:text-5xl font-bold text-white mb-1">00</div>
-                        <div class="text-[10px] uppercase text-gray-300 tracking-widest">Minutes</div>
+                    <div class="text-center" style="min-width: 80px;">
+                        <div id="minutes" class="display-6 fw-bold">00</div>
+                        <div class="small text-uppercase text-white-50" style="letter-spacing: 1px;">Minutes</div>
                     </div>
-                    <div class="text-center min-w-[80px]">
-                        <div id="seconds" class="text-4xl md:text-5xl font-bold text-accent mb-1">00</div>
-                        <div class="text-[10px] uppercase text-gray-300 tracking-widest">Seconds</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Welcome Message & Highlights -->
-        <div class="py-20 bg-white">
-            <div class="container mx-auto px-4 grid lg:grid-cols-2 gap-16 items-center">
-                <div class="space-y-6">
-                    <div class="inline-block border-l-4 border-accent pl-4">
-                        <h2 class="text-4xl font-bold text-primary">Welcome to ISHG 2026</h2>
-                        <p class="text-gray-500 font-medium mt-1">Celebrating 50 Years of Genetic Excellence</p>
-                    </div>
-                    <p class="text-gray-600 leading-relaxed text-lg">
-                        It gives us immense pleasure to invite you to the golden jubilee conference of the Indian Society of Human Genetics. This year marks a significant milestone as we gather to discuss breakthrough research in genomics, personalized medicine, and genetic epidemiology.
-                    </p>
-                    <p class="text-gray-600 leading-relaxed text-lg">
-                        Chandigarh, known for its architecture and urban design, serves as the perfect backdrop for intellectual exchange and networking. We look forward to welcoming you!
-                    </p>
-                    
-                    <div class="flex flex-wrap items-center gap-6 pt-4">
-                        <div class="flex items-center space-x-3 bg-gray-50 p-3 rounded-lg border border-gray-100 pr-8">
-                            <!-- Placeholder avatar -->
-                            <img src="https://ui-avatars.com/api/?name=A+Sharma&background=0D8ABC&color=fff" class="w-14 h-14 rounded-full object-cover border-2 border-primary" alt="Chair">
-                            <div>
-                                <div class="font-bold text-dark">Dr. A. Sharma</div>
-                                <div class="text-xs text-gray-500 uppercase tracking-wide">Organising Chair</div>
-                            </div>
-                        </div>
-                        <div class="flex items-center space-x-3 bg-gray-50 p-3 rounded-lg border border-gray-100 pr-8">
-                             <!-- Placeholder avatar -->
-                            <img src="https://ui-avatars.com/api/?name=P+Verma&background=random" class="w-14 h-14 rounded-full object-cover border-2 border-primary" alt="Secretary">
-                            <div>
-                                <div class="font-bold text-dark">Dr. P. Verma</div>
-                                <div class="text-xs text-gray-500 uppercase tracking-wide">Scientific Secretary</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="relative group">
-                    <div class="absolute -inset-4 bg-gradient-to-r from-primary to-blue-400 rounded-2xl opacity-20 group-hover:opacity-30 transition blur-lg"></div>
-                    <!-- Conference Hall Image -->
-                    <img src="https://images.unsplash.com/photo-1544531586-fde5298cdd40?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80" class="rounded-2xl shadow-2xl relative z-10 w-full object-cover h-[400px]" alt="Conference Hall">
-                    <div class="absolute bottom-6 left-6 z-20 bg-white/90 backdrop-blur px-6 py-3 rounded-lg shadow-lg">
-                        <p class="font-bold text-primary"><i class="fas fa-map-pin mr-2 text-red-500"></i> Panjab University Auditorium</p>
+                    <div class="text-center" style="min-width: 80px;">
+                        <div id="seconds" class="display-6 fw-bold text-accent">00</div>
+                        <div class="small text-uppercase text-white-50" style="letter-spacing: 1px;">Seconds</div>
                     </div>
                 </div>
             </div>
         </div>
-    </div>
 
-    <!-- 2. PROGRAM SECTION (Interactive Tabs) -->
-    <div id="program" class="page-section hidden-section section-fade">
-        <div class="bg-pattern text-white py-16">
-            <div class="container mx-auto px-4 text-center">
-                <h1 class="text-4xl font-bold">Scientific Program</h1>
-                <p class="opacity-80 mt-2 text-lg">A comprehensive schedule of talks and workshops</p>
-            </div>
-        </div>
-        <div class="container mx-auto px-4 py-12">
-            <div class="max-w-5xl mx-auto">
-                <!-- Day Tabs -->
-                <div class="flex flex-wrap border-b border-gray-200 mb-8 bg-white shadow-sm rounded-t-lg overflow-hidden">
-                    <button onclick="switchTab('day1')" id="tab-day1" class="program-tab flex-1 py-4 px-6 text-center font-bold text-primary border-b-4 border-primary bg-blue-50 transition hover:bg-blue-50">
-                        <span class="block text-sm text-gray-500 font-normal">Thursday</span>
-                        Feb 05, 2026
-                    </button>
-                    <button onclick="switchTab('day2')" id="tab-day2" class="program-tab flex-1 py-4 px-6 text-center font-bold text-gray-500 border-b-4 border-transparent hover:text-primary transition hover:bg-gray-50">
-                        <span class="block text-sm text-gray-500 font-normal">Friday</span>
-                        Feb 06, 2026
-                    </button>
-                    <button onclick="switchTab('day3')" id="tab-day3" class="program-tab flex-1 py-4 px-6 text-center font-bold text-gray-500 border-b-4 border-transparent hover:text-primary transition hover:bg-gray-50">
-                        <span class="block text-sm text-gray-500 font-normal">Saturday</span>
-                        Feb 07, 2026
-                    </button>
-                </div>
-
-                <!-- Day 1 Content -->
-                <div id="content-day1" class="program-content space-y-6">
-                    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 flex flex-col md:flex-row gap-6 hover:shadow-md transition">
-                        <div class="md:w-40 flex-shrink-0 flex flex-col items-center justify-center bg-blue-50 rounded-lg p-4 text-primary">
-                            <i class="fas fa-sun text-2xl mb-2"></i>
-                            <span class="font-bold text-xl">08:00 AM</span>
+        <!-- Highlights / Welcome -->
+        <div class="py-5 bg-white">
+            <div class="container py-5">
+                <div class="row align-items-center g-5">
+                    <div class="col-lg-6">
+                        <div class="border-start border-4 border-warning ps-4 mb-4">
+                            <h2 class="fw-bold text-primary-custom display-6">Welcome to ISHG 2026</h2>
+                            <p class="text-muted fw-bold">Celebrating 50 Years of Genetic Excellence</p>
                         </div>
-                        <div class="flex-grow">
-                            <h3 class="font-bold text-xl text-gray-800">Registration & Welcome Breakfast</h3>
-                            <p class="text-gray-500 mt-1"><i class="fas fa-map-marker-alt mr-1"></i> Main Foyer Area</p>
-                            <p class="mt-2 text-gray-600 text-sm">Collect your conference kits and network with early arrivals.</p>
-                        </div>
-                    </div>
-
-                    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 flex flex-col md:flex-row gap-6 hover:shadow-md transition">
-                        <div class="md:w-40 flex-shrink-0 flex flex-col items-center justify-center bg-purple-50 rounded-lg p-4 text-purple-700">
-                            <i class="fas fa-microphone-alt text-2xl mb-2"></i>
-                            <span class="font-bold text-xl">09:30 AM</span>
-                        </div>
-                        <div class="flex-grow">
-                            <span class="bg-purple-100 text-purple-700 text-xs font-bold px-2 py-1 rounded mb-2 inline-block">KEYNOTE SESSION</span>
-                            <h3 class="font-bold text-xl text-gray-800">The Future of Genomics in Developing Nations</h3>
-                            <div class="flex items-center mt-3">
-                                 <!-- Placeholder avatar -->
-                                <img src="https://ui-avatars.com/api/?name=R+Gupta&background=random" class="w-10 h-10 rounded-full mr-3" alt="Speaker">
+                        <p class="text-secondary lead fs-6">
+                            It gives us immense pleasure to invite you to the golden jubilee conference of the Indian Society of Human Genetics. This year marks a significant milestone as we gather to discuss breakthrough research in genomics.
+                        </p>
+                        <p class="text-secondary lead fs-6">
+                            Chandigarh, known for its architecture and urban design, serves as the perfect backdrop for intellectual exchange and networking.
+                        </p>
+                        
+                        <div class="d-flex gap-4 mt-4">
+                            <div class="d-flex align-items-center bg-light p-3 rounded border">
+                                <img src="https://ui-avatars.com/api/?name=A+Sharma&background=0D8ABC&color=fff" class="rounded-circle me-3 border border-2 border-primary" width="50" alt="Chair">
                                 <div>
-                                    <p class="font-semibold text-sm">Dr. Rajesh Gupta</p>
-                                    <p class="text-xs text-gray-500">Director, Institute of Genomics</p>
+                                    <div class="fw-bold text-dark">Dr. A. Sharma</div>
+                                    <div class="small text-muted text-uppercase">Organising Chair</div>
+                                </div>
+                            </div>
+                            <div class="d-flex align-items-center bg-light p-3 rounded border">
+                                <img src="https://ui-avatars.com/api/?name=P+Verma&background=random" class="rounded-circle me-3 border border-2 border-primary" width="50" alt="Sec">
+                                <div>
+                                    <div class="fw-bold text-dark">Dr. P. Verma</div>
+                                    <div class="small text-muted text-uppercase">Scientific Sec</div>
                                 </div>
                             </div>
                         </div>
                     </div>
-                </div>
-
-                <!-- Day 2 Content (Hidden by default) -->
-                <div id="content-day2" class="program-content space-y-6 hidden">
-                    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 flex flex-col md:flex-row gap-6 hover:shadow-md transition">
-                        <div class="md:w-40 flex-shrink-0 flex flex-col items-center justify-center bg-green-50 rounded-lg p-4 text-green-700">
-                            <i class="fas fa-flask text-2xl mb-2"></i>
-                            <span class="font-bold text-xl">10:00 AM</span>
-                        </div>
-                        <div class="flex-grow">
-                            <span class="bg-green-100 text-green-700 text-xs font-bold px-2 py-1 rounded mb-2 inline-block">WORKSHOP</span>
-                            <h3 class="font-bold text-xl text-gray-800">Hands-on CRISPR Techniques</h3>
-                            <p class="text-gray-500 mt-1"><i class="fas fa-map-marker-alt mr-1"></i> Lab Complex B</p>
-                            <p class="mt-2 text-gray-600 text-sm">Limited seats. Pre-registration required.</p>
+                    <div class="col-lg-6">
+                        <div class="position-relative">
+                            <img src="https://images.unsplash.com/photo-1544531586-fde5298cdd40?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80" class="img-fluid rounded-4 shadow-lg w-100" alt="Conference Hall" style="height: 400px; object-fit: cover;">
+                            <div class="position-absolute bottom-0 start-0 m-4 bg-white p-3 rounded shadow opacity-90">
+                                <p class="mb-0 fw-bold text-primary-custom"><i class="fas fa-map-pin text-danger me-2"></i> Panjab University Auditorium</p>
+                            </div>
                         </div>
                     </div>
                 </div>
+            </div>
+        </div>
+    </div>
 
-                <!-- Day 3 Content (Hidden by default) -->
-                <div id="content-day3" class="program-content space-y-6 hidden">
-                     <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 flex flex-col md:flex-row gap-6 hover:shadow-md transition">
-                        <div class="md:w-40 flex-shrink-0 flex flex-col items-center justify-center bg-yellow-50 rounded-lg p-4 text-yellow-700">
-                            <i class="fas fa-award text-2xl mb-2"></i>
-                            <span class="font-bold text-xl">02:00 PM</span>
+    <!-- 2. PROGRAM SECTION -->
+    <div id="program" class="page-section d-none-section pt-0">
+        <div class="section-header text-center">
+            <div class="container">
+                <h1 class="display-5 fw-bold">Scientific Program</h1>
+                <p class="text-white-50 lead">Schedule at a Glance</p>
+            </div>
+        </div>
+        <div class="container pb-5">
+            <!-- Tabs -->
+            <div class="d-flex justify-content-center border-bottom mb-4">
+                <button class="tab-button active" onclick="switchTab('day1')" id="tab-day1">Day 1 <br><small class="fw-normal">Feb 05</small></button>
+                <button class="tab-button" onclick="switchTab('day2')" id="tab-day2">Day 2 <br><small class="fw-normal">Feb 06</small></button>
+                <button class="tab-button" onclick="switchTab('day3')" id="tab-day3">Day 3 <br><small class="fw-normal">Feb 07</small></button>
+            </div>
+
+            <!-- Day 1 Content -->
+            <div id="content-day1" class="program-content">
+                <div class="card hover-card mb-3 p-3">
+                    <div class="row align-items-center">
+                        <div class="col-md-2 text-center text-primary-custom">
+                            <i class="fas fa-sun fa-2x mb-2"></i>
+                            <h5 class="fw-bold">08:00 AM</h5>
                         </div>
-                        <div class="flex-grow">
-                            <span class="bg-yellow-100 text-yellow-800 text-xs font-bold px-2 py-1 rounded mb-2 inline-block">CEREMONY</span>
-                            <h3 class="font-bold text-xl text-gray-800">Awards & Closing Ceremony</h3>
-                            <p class="text-gray-500 mt-1"><i class="fas fa-map-marker-alt mr-1"></i> Main Auditorium</p>
+                        <div class="col-md-10">
+                            <h5 class="fw-bold mb-1">Registration & Breakfast</h5>
+                            <p class="text-muted small mb-0"><i class="fas fa-map-marker-alt me-1"></i> Main Foyer</p>
                         </div>
                     </div>
                 </div>
+                <div class="card hover-card mb-3 p-3 border-start border-4 border-primary">
+                    <div class="row align-items-center">
+                        <div class="col-md-2 text-center text-primary-custom">
+                            <i class="fas fa-microphone-alt fa-2x mb-2"></i>
+                            <h5 class="fw-bold">09:30 AM</h5>
+                        </div>
+                        <div class="col-md-10">
+                            <span class="badge bg-primary-custom mb-2">KEYNOTE</span>
+                            <h5 class="fw-bold mb-1">The Future of Genomics in Developing Nations</h5>
+                            <div class="d-flex align-items-center mt-2">
+                                <img src="https://ui-avatars.com/api/?name=R+Gupta&background=random" class="rounded-circle me-2" width="30">
+                                <small class="fw-bold text-muted">Dr. Rajesh Gupta</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
 
+            <!-- Day 2 Content -->
+            <div id="content-day2" class="program-content d-none">
+                <div class="card hover-card mb-3 p-3 border-start border-4 border-success">
+                    <div class="row align-items-center">
+                        <div class="col-md-2 text-center text-success">
+                            <i class="fas fa-flask fa-2x mb-2"></i>
+                            <h5 class="fw-bold">10:00 AM</h5>
+                        </div>
+                        <div class="col-md-10">
+                            <span class="badge bg-success mb-2">WORKSHOP</span>
+                            <h5 class="fw-bold mb-1">Hands-on CRISPR Techniques</h5>
+                            <p class="text-muted small mb-0"><i class="fas fa-map-marker-alt me-1"></i> Lab Complex B</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Day 3 Content -->
+            <div id="content-day3" class="program-content d-none">
+                <div class="card hover-card mb-3 p-3 border-start border-4 border-warning">
+                    <div class="row align-items-center">
+                        <div class="col-md-2 text-center text-warning">
+                            <i class="fas fa-award fa-2x mb-2"></i>
+                            <h5 class="fw-bold">02:00 PM</h5>
+                        </div>
+                        <div class="col-md-10">
+                            <span class="badge bg-warning text-dark mb-2">CEREMONY</span>
+                            <h5 class="fw-bold mb-1">Awards & Closing Ceremony</h5>
+                            <p class="text-muted small mb-0"><i class="fas fa-map-marker-alt me-1"></i> Main Auditorium</p>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
 
     <!-- 3. ABSTRACTS SECTION -->
-    <div id="abstracts" class="page-section hidden-section section-fade">
-        <div class="bg-pattern text-white py-16">
-            <div class="container mx-auto px-4 text-center">
-                <h1 class="text-4xl font-bold">Abstract Submission</h1>
-                <p class="opacity-80 mt-2 text-lg">Showcase your research to the global community</p>
+    <div id="abstracts" class="page-section d-none-section pt-0">
+        <div class="section-header text-center">
+            <div class="container">
+                <h1 class="display-5 fw-bold">Abstract Submission</h1>
+                <p class="text-white-50 lead">Share your research</p>
             </div>
         </div>
-        <div class="container mx-auto px-4 py-12">
-            <div class="max-w-4xl mx-auto">
-                
-                <div class="grid md:grid-cols-2 gap-8 mb-12">
-                     <div class="bg-white p-8 rounded-xl shadow-lg border-t-4 border-accent">
-                        <h3 class="text-2xl font-bold text-gray-800 mb-4">Guidelines</h3>
-                        <ul class="space-y-3 text-gray-600 text-sm">
-                            <li class="flex items-start"><i class="fas fa-check text-green-500 mt-1 mr-2"></i> Must be written in English.</li>
-                            <li class="flex items-start"><i class="fas fa-check text-green-500 mt-1 mr-2"></i> Max 250 words (excluding title).</li>
-                            <li class="flex items-start"><i class="fas fa-check text-green-500 mt-1 mr-2"></i> Structure: Background, Methods, Results, Conclusion.</li>
-                            <li class="flex items-start"><i class="fas fa-exclamation-circle text-red-500 mt-1 mr-2"></i> Deadline: Dec 15, 2025 (Strict)</li>
-                        </ul>
-                     </div>
-                     <div class="bg-blue-900 text-white p-8 rounded-xl shadow-lg relative overflow-hidden">
-                         <div class="relative z-10">
-                            <h3 class="text-2xl font-bold mb-2">Young Scientist Award</h3>
-                            <p class="text-blue-200 mb-6 text-sm">Researchers under 35 years are eligible for the prestigious award.</p>
-                            <div class="flex items-center space-x-4">
-                                <div class="text-center">
-                                    <div class="text-2xl font-bold text-accent">₹50k</div>
-                                    <div class="text-xs opacity-70">1st Prize</div>
-                                </div>
-                                <div class="text-center">
-                                    <div class="text-2xl font-bold text-gray-300">₹30k</div>
-                                    <div class="text-xs opacity-70">2nd Prize</div>
-                                </div>
-                            </div>
-                         </div>
-                         <i class="fas fa-trophy absolute -bottom-4 -right-4 text-9xl text-white opacity-5 transform rotate-12"></i>
-                     </div>
-                </div>
-
-                <!-- Interactive Submission Form -->
-                <div class="bg-white rounded-xl shadow-xl overflow-hidden border border-gray-100">
-                    <div class="bg-gray-50 p-4 border-b border-gray-200 flex justify-between items-center">
-                        <h3 class="font-bold text-gray-700">Submission Portal</h3>
-                        <span class="text-xs bg-green-100 text-green-700 px-2 py-1 rounded-full">Open</span>
+        <div class="container pb-5">
+            <div class="row g-4 mb-5">
+                <div class="col-md-6">
+                    <div class="card h-100 shadow-sm border-top border-4 border-warning">
+                        <div class="card-body p-4">
+                            <h3 class="fw-bold mb-3">Guidelines</h3>
+                            <ul class="list-unstyled text-secondary">
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i> Must be in English</li>
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i> Max 250 words</li>
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i> Structure: Background, Methods, Results</li>
+                                <li class="mb-2"><i class="fas fa-exclamation-circle text-danger me-2"></i> <strong>Deadline: Dec 15, 2025</strong></li>
+                            </ul>
+                        </div>
                     </div>
-                    <form onsubmit="event.preventDefault(); alert('Abstract Submitted Successfully! Check your email.');" class="p-8 space-y-6">
-                        <div class="grid md:grid-cols-2 gap-6">
-                            <div>
-                                <label class="block text-sm font-semibold text-gray-700 mb-2">Presenting Author Name</label>
-                                <input type="text" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary outline-none transition" placeholder="Dr. John Doe">
+                </div>
+                <div class="col-md-6">
+                    <div class="card h-100 shadow-sm bg-primary-custom text-white position-relative overflow-hidden">
+                        <div class="card-body p-4 position-relative" style="z-index: 1;">
+                            <h3 class="fw-bold mb-2">Young Scientist Award</h3>
+                            <p class="text-white-50 mb-4">Researchers under 35 years eligible.</p>
+                            <div class="d-flex gap-4">
+                                <div class="text-center">
+                                    <h2 class="fw-bold text-accent mb-0">₹50k</h2>
+                                    <small>1st Prize</small>
+                                </div>
+                                <div class="text-center">
+                                    <h2 class="fw-bold text-light mb-0">₹30k</h2>
+                                    <small>2nd Prize</small>
+                                </div>
                             </div>
-                            <div>
-                                <label class="block text-sm font-semibold text-gray-700 mb-2">Email Address</label>
-                                <input type="email" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary outline-none transition" placeholder="john@university.edu">
+                        </div>
+                        <i class="fas fa-trophy position-absolute bottom-0 end-0 text-white opacity-25" style="font-size: 8rem; transform: rotate(15deg) translate(20px, 20px);"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Form -->
+            <div class="card shadow border-0">
+                <div class="card-header bg-light d-flex justify-content-between align-items-center py-3">
+                    <h5 class="mb-0 fw-bold">Submission Portal</h5>
+                    <span class="badge bg-success rounded-pill">Open</span>
+                </div>
+                <div class="card-body p-4 p-md-5">
+                    <form onsubmit="event.preventDefault(); alert('Abstract Submitted!');">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">Author Name</label>
+                                <input type="text" class="form-control" placeholder="Dr. John Doe">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">Email</label>
+                                <input type="email" class="form-control" placeholder="john@uni.edu">
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label fw-bold">Title</label>
+                                <input type="text" class="form-control">
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label fw-bold">Abstract Body</label>
+                                <textarea class="form-control" rows="5"></textarea>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="ysa">
+                                    <label class="form-check-label" for="ysa">Apply for Young Scientist Award</label>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <button type="submit" class="btn btn-primary-custom w-100 py-2 fw-bold">Submit Abstract</button>
                             </div>
                         </div>
-                        
-                        <div>
-                            <label class="block text-sm font-semibold text-gray-700 mb-2">Abstract Title</label>
-                            <input type="text" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary outline-none transition" placeholder="Enter title here...">
-                        </div>
-
-                        <div>
-                            <label class="block text-sm font-semibold text-gray-700 mb-2">Abstract Body (Max 250 words)</label>
-                            <textarea rows="6" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary outline-none transition" placeholder="Paste your abstract content here..."></textarea>
-                        </div>
-
-                        <div>
-                            <label class="inline-flex items-center cursor-pointer">
-                                <input type="checkbox" class="form-checkbox text-primary h-5 w-5">
-                                <span class="ml-2 text-gray-600 text-sm">Apply for Young Scientist Award (Under 35 years)</span>
-                            </label>
-                        </div>
-
-                        <button type="submit" class="w-full bg-primary hover:bg-blue-800 text-white font-bold py-3 rounded-lg shadow-md transition transform hover:-translate-y-0.5">
-                            Submit Abstract
-                        </button>
                     </form>
                 </div>
-
             </div>
         </div>
     </div>
 
     <!-- 4. REGISTRATION SECTION -->
-    <div id="registration" class="page-section hidden-section section-fade">
-        <div class="bg-pattern text-white py-16">
-            <div class="container mx-auto px-4 text-center">
-                <h1 class="text-4xl font-bold">Registration</h1>
-                <p class="opacity-80 mt-2 text-lg">Secure your spot at ISHG 2026</p>
+    <div id="registration" class="page-section d-none-section pt-0">
+        <div class="section-header text-center">
+            <div class="container">
+                <h1 class="display-5 fw-bold">Registration</h1>
+                <p class="text-white-50 lead">Secure your spot</p>
             </div>
         </div>
-        <div class="container mx-auto px-4 py-12">
-            
-            <div class="bg-white rounded-xl shadow-xl overflow-hidden mb-12 border border-gray-100 max-w-5xl mx-auto">
-                <div class="overflow-x-auto">
-                    <table class="w-full text-sm text-left">
-                        <thead class="bg-gray-50 text-gray-700 border-b border-gray-200">
+        <div class="container pb-5">
+            <div class="card shadow-lg border-0 mb-4">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="bg-light">
                             <tr>
-                                <th class="px-6 py-4 font-semibold min-w-[200px]">Category</th>
-                                <th class="px-6 py-4 font-semibold min-w-[150px] bg-green-50 text-green-800 border-b-2 border-green-200">
-                                    Early Bird<br>
-                                    <span class="text-xs font-normal text-green-600">(Nov 30)</span>
-                                </th>
-                                <th class="px-6 py-4 font-semibold min-w-[150px]">Regular</th>
-                                <th class="px-6 py-4 font-semibold min-w-[150px]">On-Spot</th>
-                                <th class="px-6 py-4"></th>
+                                <th class="p-4">Category</th>
+                                <th class="p-4 text-success border-bottom border-success border-2">Early Bird <br><small class="fw-normal">Nov 30</small></th>
+                                <th class="p-4">Regular</th>
+                                <th class="p-4">On-Spot</th>
+                                <th></th>
                             </tr>
                         </thead>
-                        <tbody class="divide-y divide-gray-100">
-                            <tr class="hover:bg-gray-50">
-                                <td class="px-6 py-4 font-medium">Research Scholar (Non-Member)</td>
-                                <td class="px-6 py-4 font-bold text-green-700">₹ 3,000</td>
-                                <td class="px-6 py-4">₹ 4,000</td>
-                                <td class="px-6 py-4">₹ 5,000</td>
-                                <td class="px-6 py-4"><button onclick="toggleModal('register-modal')" class="text-secondary hover:underline font-semibold">Select</button></td>
+                        <tbody>
+                            <tr>
+                                <td class="p-4 fw-bold">Research Scholar</td>
+                                <td class="p-4 fw-bold text-success">₹ 3,000</td>
+                                <td class="p-4">₹ 4,000</td>
+                                <td class="p-4">₹ 5,000</td>
+                                <td class="p-4"><button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#registerModal">Select</button></td>
                             </tr>
-                            <tr class="hover:bg-gray-50">
-                                <td class="px-6 py-4 font-medium">ISHG Members</td>
-                                <td class="px-6 py-4 font-bold text-green-700">₹ 5,000</td>
-                                <td class="px-6 py-4">₹ 6,000</td>
-                                <td class="px-6 py-4">₹ 7,000</td>
-                                <td class="px-6 py-4"><button onclick="toggleModal('register-modal')" class="text-secondary hover:underline font-semibold">Select</button></td>
+                            <tr>
+                                <td class="p-4 fw-bold">ISHG Members</td>
+                                <td class="p-4 fw-bold text-success">₹ 5,000</td>
+                                <td class="p-4">₹ 6,000</td>
+                                <td class="p-4">₹ 7,000</td>
+                                <td class="p-4"><button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#registerModal">Select</button></td>
                             </tr>
-                            <tr class="hover:bg-gray-50">
-                                <td class="px-6 py-4 font-medium">Industry Delegates</td>
-                                <td class="px-6 py-4 font-bold text-green-700">₹ 10,000</td>
-                                <td class="px-6 py-4">₹ 12,000</td>
-                                <td class="px-6 py-4">₹ 14,000</td>
-                                <td class="px-6 py-4"><button onclick="toggleModal('register-modal')" class="text-secondary hover:underline font-semibold">Select</button></td>
+                            <tr>
+                                <td class="p-4 fw-bold">Industry Delegates</td>
+                                <td class="p-4 fw-bold text-success">₹ 10,000</td>
+                                <td class="p-4">₹ 12,000</td>
+                                <td class="p-4">₹ 14,000</td>
+                                <td class="p-4"><button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#registerModal">Select</button></td>
                             </tr>
                         </tbody>
                     </table>
                 </div>
-                <div class="p-4 bg-yellow-50 text-center text-yellow-800 text-sm border-t border-yellow-100">
-                    <i class="fas fa-info-circle mr-1"></i> Fees include GST, Conference Kit, and Meals. Accommodation is separate.
+                <div class="card-footer bg-warning bg-opacity-10 text-center text-dark small">
+                    <i class="fas fa-info-circle me-1"></i> Fees include GST, Conference Kit, and Meals. Accommodation is separate.
                 </div>
             </div>
             
             <div class="text-center">
-                 <button onclick="toggleModal('register-modal')" class="bg-secondary hover:bg-blue-700 text-white font-bold py-4 px-12 rounded-full shadow-lg transform hover:-translate-y-1 transition text-lg">
-                    Proceed to Registration <i class="fas fa-arrow-right ml-2"></i>
-                 </button>
+                <button class="btn btn-custom btn-lg rounded-pill px-5 shadow" data-bs-toggle="modal" data-bs-target="#registerModal">
+                    Proceed to Registration <i class="fas fa-arrow-right ms-2"></i>
+                </button>
             </div>
         </div>
     </div>
 
     <!-- 5. SPONSORSHIP SECTION -->
-    <div id="sponsorship" class="page-section hidden-section section-fade">
-        <div class="bg-pattern text-white py-16">
-            <div class="container mx-auto px-4 text-center">
-                <h1 class="text-4xl font-bold">Partners & Sponsors</h1>
-                <p class="opacity-80 mt-2 text-lg">Join us in making history</p>
+    <div id="sponsorship" class="page-section d-none-section pt-0">
+        <div class="section-header text-center">
+            <div class="container">
+                <h1 class="display-5 fw-bold">Partners & Sponsors</h1>
+                <p class="text-white-50 lead">Join us in making history</p>
             </div>
         </div>
-        <div class="container mx-auto px-4 py-12">
-            <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+        <div class="container pb-5">
+            <div class="row g-4 justify-content-center">
                 <!-- Platinum -->
-                <div class="bg-white rounded-xl shadow-lg overflow-hidden border border-gray-100 transform hover:-translate-y-2 transition duration-300">
-                    <div class="bg-gray-800 text-white text-center py-4 font-bold tracking-widest">PLATINUM</div>
-                    <div class="p-8 text-center">
-                        <div class="text-4xl font-bold text-dark mb-2">₹ 10 Lakhs</div>
-                        <p class="text-gray-500 text-sm mb-6">Exclusive Branding</p>
-                        <ul class="text-left space-y-3 mb-8 text-gray-600 text-sm">
-                            <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Premium Stall (6x6m)</li>
-                            <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> 5 Complimentary Passes</li>
-                            <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Full Page Color Ad</li>
-                            <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> 5 min Talk Slot</li>
-                        </ul>
-                        <button class="w-full border-2 border-dark text-dark font-bold py-2 rounded hover:bg-dark hover:text-white transition">Contact Us</button>
+                <div class="col-md-4">
+                    <div class="card h-100 shadow border-0 hover-card">
+                        <div class="card-header bg-dark text-white text-center py-3 fw-bold">PLATINUM</div>
+                        <div class="card-body text-center p-4">
+                            <h2 class="display-6 fw-bold mb-2">₹ 10L</h2>
+                            <p class="text-muted small mb-4">Exclusive Branding</p>
+                            <ul class="list-unstyled text-start mb-4 text-secondary small">
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i> 6x6m Stall</li>
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i> 5 Passes</li>
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i> Full Page Ad</li>
+                            </ul>
+                            <button class="btn btn-outline-dark w-100">Contact Us</button>
+                        </div>
                     </div>
                 </div>
-
                 <!-- Gold -->
-                <div class="bg-white rounded-xl shadow-xl overflow-hidden border border-accent transform hover:-translate-y-2 transition duration-300 relative">
-                    <div class="absolute top-0 right-0 bg-accent text-white text-xs px-2 py-1">MOST POPULAR</div>
-                    <div class="bg-gradient-to-r from-yellow-500 to-amber-600 text-white text-center py-4 font-bold tracking-widest">GOLD</div>
-                    <div class="p-8 text-center">
-                        <div class="text-4xl font-bold text-dark mb-2">₹ 5 Lakhs</div>
-                        <p class="text-gray-500 text-sm mb-6">High Visibility</p>
-                        <ul class="text-left space-y-3 mb-8 text-gray-600 text-sm">
-                            <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Standard Stall (3x3m)</li>
-                            <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> 3 Complimentary Passes</li>
-                            <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Half Page Color Ad</li>
-                        </ul>
-                        <button class="w-full bg-accent text-dark font-bold py-2 rounded hover:bg-yellow-500 transition shadow-md">Contact Us</button>
+                <div class="col-md-4">
+                    <div class="card h-100 shadow-lg border-warning hover-card position-relative">
+                        <span class="position-absolute top-0 end-0 badge bg-warning text-dark m-2">POPULAR</span>
+                        <div class="card-header bg-warning text-dark text-center py-3 fw-bold">GOLD</div>
+                        <div class="card-body text-center p-4">
+                            <h2 class="display-6 fw-bold mb-2">₹ 5L</h2>
+                            <p class="text-muted small mb-4">High Visibility</p>
+                            <ul class="list-unstyled text-start mb-4 text-secondary small">
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i> 3x3m Stall</li>
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i> 3 Passes</li>
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i> Half Page Ad</li>
+                            </ul>
+                            <button class="btn btn-custom w-100">Contact Us</button>
+                        </div>
                     </div>
                 </div>
-
                 <!-- Silver -->
-                <div class="bg-white rounded-xl shadow-lg overflow-hidden border border-gray-100 transform hover:-translate-y-2 transition duration-300">
-                    <div class="bg-gray-400 text-white text-center py-4 font-bold tracking-widest">SILVER</div>
-                    <div class="p-8 text-center">
-                        <div class="text-4xl font-bold text-dark mb-2">₹ 2 Lakhs</div>
-                        <p class="text-gray-500 text-sm mb-6">Standard Branding</p>
-                        <ul class="text-left space-y-3 mb-8 text-gray-600 text-sm">
-                            <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Table Space</li>
-                            <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> 2 Complimentary Passes</li>
-                            <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Logo in Souvenir</li>
-                        </ul>
-                        <button class="w-full border-2 border-gray-400 text-gray-600 font-bold py-2 rounded hover:bg-gray-400 hover:text-white transition">Contact Us</button>
+                <div class="col-md-4">
+                    <div class="card h-100 shadow border-0 hover-card">
+                        <div class="card-header bg-secondary text-white text-center py-3 fw-bold">SILVER</div>
+                        <div class="card-body text-center p-4">
+                            <h2 class="display-6 fw-bold mb-2">₹ 2L</h2>
+                            <p class="text-muted small mb-4">Standard Branding</p>
+                            <ul class="list-unstyled text-start mb-4 text-secondary small">
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i> Table Space</li>
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i> 2 Passes</li>
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i> Logo in Souvenir</li>
+                            </ul>
+                            <button class="btn btn-outline-secondary w-100">Contact Us</button>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -545,44 +595,40 @@
     </div>
 
     <!-- 6. INFORMATION SECTION -->
-    <div id="information" class="page-section hidden-section section-fade">
-        <div class="bg-pattern text-white py-16">
-            <div class="container mx-auto px-4 text-center">
-                <h1 class="text-4xl font-bold">Plan Your Visit</h1>
-                <p class="opacity-80 mt-2 text-lg">Venue, Travel, and Stay</p>
+    <div id="information" class="page-section d-none-section pt-0">
+        <div class="section-header text-center">
+            <div class="container">
+                <h1 class="display-5 fw-bold">Plan Your Visit</h1>
+                <p class="text-white-50 lead">Venue & Stay</p>
             </div>
         </div>
-        <div class="container mx-auto px-4 py-12">
-            <div class="grid lg:grid-cols-2 gap-12">
-                <!-- Venue -->
-                <div class="space-y-6">
-                    <h3 class="text-2xl font-bold text-primary border-l-4 border-accent pl-4">The Venue</h3>
-                    <div class="bg-white p-2 rounded-xl shadow-lg border border-gray-100">
-                        <!-- Static Map Image -->
-                        <img src="https://images.unsplash.com/photo-1569336415962-a4bd9f69cd83?auto=format&fit=crop&q=80&w=1000" class="w-full h-64 object-cover rounded-lg" alt="Chandigarh City">
-                        <div class="p-4">
-                            <h4 class="font-bold text-lg">Panjab University</h4>
-                            <p class="text-gray-600">Sector 14, Chandigarh, 160014, India</p>
-                            <button class="mt-4 text-primary font-semibold hover:underline flex items-center"><i class="fas fa-directions mr-1"></i> Get Directions</button>
+        <div class="container pb-5">
+            <div class="row g-5">
+                <div class="col-lg-6">
+                    <h3 class="border-start border-4 border-warning ps-3 mb-4 text-primary-custom fw-bold">The Venue</h3>
+                    <div class="card shadow border-0">
+                        <img src="https://images.unsplash.com/photo-1569336415962-a4bd9f69cd83?auto=format&fit=crop&q=80&w=1000" class="card-img-top" style="height: 250px; object-fit: cover;">
+                        <div class="card-body p-4">
+                            <h5 class="fw-bold">Panjab University</h5>
+                            <p class="text-muted">Sector 14, Chandigarh, 160014, India</p>
+                            <button class="btn btn-sm btn-link text-decoration-none p-0">Get Directions <i class="fas fa-arrow-right ms-1"></i></button>
                         </div>
                     </div>
                 </div>
-
-                <!-- Accommodation -->
-                <div class="space-y-6">
-                    <h3 class="text-2xl font-bold text-primary border-l-4 border-accent pl-4">Accommodation</h3>
-                    <div class="bg-white rounded-xl shadow-lg border border-gray-100 overflow-hidden">
-                        <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&q=80&w=800" class="w-full h-48 object-cover" alt="Hotel">
-                        <div class="p-6">
-                            <h4 class="font-bold text-lg mb-2">Partner Hotels</h4>
-                            <p class="text-gray-600 mb-4">We have tied up with several hotels in Sector 17 and Sector 35 for discounted rates for delegates.</p>
-                            
-                            <div class="bg-blue-50 p-4 rounded-lg border border-blue-100 mb-4">
-                                <h5 class="font-bold text-blue-800 text-sm flex items-center"><i class="fas fa-user-graduate mr-2"></i> Student Hostels</h5>
-                                <p class="text-sm text-blue-700 mt-1">Limited rooms available at Panjab University Hostels @ ₹500/night.</p>
+                <div class="col-lg-6">
+                    <h3 class="border-start border-4 border-warning ps-3 mb-4 text-primary-custom fw-bold">Accommodation</h3>
+                    <div class="card shadow border-0">
+                        <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&q=80&w=800" class="card-img-top" style="height: 200px; object-fit: cover;">
+                        <div class="card-body p-4">
+                            <h5 class="fw-bold">Partner Hotels</h5>
+                            <p class="text-muted small">Special rates available for delegates in Sector 17 & 35.</p>
+                            <div class="alert alert-primary d-flex align-items-center" role="alert">
+                                <i class="fas fa-user-graduate me-2 fs-4"></i>
+                                <div>
+                                    <strong>Student Hostels</strong> available @ ₹500/night.
+                                </div>
                             </div>
-                            
-                            <button class="w-full bg-gray-100 hover:bg-gray-200 text-gray-800 font-bold py-2 rounded transition">View Hotel List PDF</button>
+                            <button class="btn btn-light w-100">Download Hotel List PDF</button>
                         </div>
                     </div>
                 </div>
@@ -590,192 +636,184 @@
         </div>
     </div>
 
-    <!-- MODALS -->
+    <!-- MODALS (Bootstrap Native) -->
     
     <!-- Login Modal -->
-    <div id="login-modal" class="modal fixed inset-0 z-[60] flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
-        <div class="modal-content bg-white rounded-xl shadow-2xl w-full max-w-md overflow-hidden transform transition-all">
-            <div class="bg-primary p-6 text-white flex justify-between items-center">
-                <h3 class="font-bold text-xl">Delegate Login</h3>
-                <button onclick="toggleModal('login-modal')" class="hover:text-gray-300"><i class="fas fa-times text-xl"></i></button>
-            </div>
-            <div class="p-8">
-                <form onsubmit="event.preventDefault(); toggleModal('login-modal'); alert('Logged in successfully!');">
-                    <div class="mb-4">
-                        <label class="block text-gray-700 text-sm font-bold mb-2">Email / Membership ID</label>
-                        <div class="relative">
-                            <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-400"><i class="fas fa-envelope"></i></span>
-                            <input type="text" class="w-full pl-10 pr-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-primary" placeholder="Enter ID">
+    <div class="modal fade" id="loginModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow">
+                <div class="modal-header bg-primary-custom text-white">
+                    <h5 class="modal-title fw-bold">Delegate Login</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <form onsubmit="event.preventDefault(); alert('Logged In!');">
+                        <div class="mb-3">
+                            <label class="form-label fw-bold small">Email / ID</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light"><i class="fas fa-envelope text-muted"></i></span>
+                                <input type="text" class="form-control" placeholder="Enter ID">
+                            </div>
                         </div>
-                    </div>
-                    <div class="mb-6">
-                        <label class="block text-gray-700 text-sm font-bold mb-2">Password</label>
-                        <div class="relative">
-                            <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-400"><i class="fas fa-lock"></i></span>
-                            <input type="password" class="w-full pl-10 pr-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-primary" placeholder="••••••">
+                        <div class="mb-3">
+                            <label class="form-label fw-bold small">Password</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light"><i class="fas fa-lock text-muted"></i></span>
+                                <input type="password" class="form-control" placeholder="******">
+                            </div>
                         </div>
-                    </div>
-                    <button type="submit" class="w-full bg-primary hover:bg-blue-800 text-white font-bold py-3 rounded transition">Login</button>
-                    <div class="mt-4 text-center">
-                        <a href="#" class="text-sm text-gray-500 hover:text-primary">Forgot Password?</a>
-                    </div>
-                </form>
+                        <button type="submit" class="btn btn-primary-custom w-100 fw-bold">Login</button>
+                        <div class="text-center mt-3">
+                            <a href="#" class="small text-muted">Forgot Password?</a>
+                        </div>
+                    </form>
+                </div>
             </div>
         </div>
     </div>
 
     <!-- Register Modal -->
-    <div id="register-modal" class="modal fixed inset-0 z-[60] flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
-        <div class="modal-content bg-white rounded-xl shadow-2xl w-full max-w-lg overflow-hidden transform transition-all">
-            <div class="bg-accent p-6 text-dark flex justify-between items-center">
-                <h3 class="font-bold text-xl">New Registration</h3>
-                <button onclick="toggleModal('register-modal')" class="hover:text-white"><i class="fas fa-times text-xl"></i></button>
-            </div>
-            <div class="p-6 max-h-[80vh] overflow-y-auto">
-                <form onsubmit="event.preventDefault(); toggleModal('register-modal'); alert('Registration initiated! Redirecting to payment...');">
-                    <div class="grid grid-cols-2 gap-4 mb-4">
-                        <div>
-                            <label class="block text-gray-700 text-sm font-bold mb-2">First Name</label>
-                            <input type="text" class="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-accent">
+    <div class="modal fade" id="registerModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content border-0 shadow">
+                <div class="modal-header bg-accent text-dark">
+                    <h5 class="modal-title fw-bold">New Registration</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <form onsubmit="event.preventDefault(); alert('Redirecting to Payment...');">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold small">First Name</label>
+                                <input type="text" class="form-control">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold small">Last Name</label>
+                                <input type="text" class="form-control">
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label fw-bold small">Email</label>
+                                <input type="email" class="form-control">
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label fw-bold small">Category</label>
+                                <select class="form-select">
+                                    <option>Student / Scholar</option>
+                                    <option>Faculty / ISHG Member</option>
+                                    <option>Industry</option>
+                                </select>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="accomCheck">
+                                    <label class="form-check-label small" for="accomCheck">Need accommodation assistance</label>
+                                </div>
+                            </div>
+                            <div class="col-12 mt-4">
+                                <button type="submit" class="btn btn-dark w-100 py-2 fw-bold">Proceed to Payment</button>
+                            </div>
                         </div>
-                        <div>
-                            <label class="block text-gray-700 text-sm font-bold mb-2">Last Name</label>
-                            <input type="text" class="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-accent">
-                        </div>
-                    </div>
-                    
-                    <div class="mb-4">
-                        <label class="block text-gray-700 text-sm font-bold mb-2">Email</label>
-                        <input type="email" class="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-accent">
-                    </div>
-
-                    <div class="mb-4">
-                        <label class="block text-gray-700 text-sm font-bold mb-2">Registration Category</label>
-                        <select class="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-accent">
-                            <option>Student / Scholar</option>
-                            <option>Faculty / ISHG Member</option>
-                            <option>Industry Delegate</option>
-                            <option>Foreign Delegate</option>
-                        </select>
-                    </div>
-
-                    <div class="mb-6">
-                        <label class="flex items-center">
-                            <input type="checkbox" class="form-checkbox text-accent h-4 w-4">
-                            <span class="ml-2 text-sm text-gray-600">I need accommodation assistance</span>
-                        </label>
-                    </div>
-
-                    <button type="submit" class="w-full bg-dark hover:bg-gray-800 text-white font-bold py-3 rounded transition">Proceed to Payment</button>
-                </form>
+                    </form>
+                </div>
             </div>
         </div>
     </div>
 
     <!-- Footer -->
-    <footer class="bg-dark text-white pt-16 pb-8 mt-auto border-t border-gray-800">
-        <div class="container mx-auto px-4">
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
-                <div class="col-span-1 md:col-span-2">
-                    <div class="flex items-center space-x-2 mb-4">
-                        <div class="bg-white text-primary px-2 py-1 rounded font-bold text-lg">ISHG</div>
-                        <span class="font-bold text-xl">2026</span>
+    <footer>
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-5">
+                    <div class="d-flex align-items-center mb-3">
+                        <span class="bg-white text-dark fw-bold px-2 py-1 rounded me-2">ISHG</span>
+                        <span class="fs-4 fw-bold">2026</span>
                     </div>
-                    <p class="text-gray-400 text-sm leading-relaxed max-w-sm mb-6">
-                        The 50th Annual Conference of the Indian Society of Human Genetics is dedicated to advancing the field of genetics through research, collaboration, and innovation.
+                    <p class="text-secondary small mb-4 pe-lg-5">
+                        The 50th Annual Conference of the Indian Society of Human Genetics is dedicated to advancing the field of genetics through research and collaboration.
                     </p>
-                    <div class="flex space-x-4">
-                        <a href="#" class="w-8 h-8 rounded bg-gray-800 flex items-center justify-center hover:bg-blue-600 transition"><i class="fab fa-facebook-f text-sm"></i></a>
-                        <a href="#" class="w-8 h-8 rounded bg-gray-800 flex items-center justify-center hover:bg-blue-400 transition"><i class="fab fa-twitter text-sm"></i></a>
-                        <a href="#" class="w-8 h-8 rounded bg-gray-800 flex items-center justify-center hover:bg-blue-700 transition"><i class="fab fa-linkedin-in text-sm"></i></a>
+                    <div>
+                        <a href="#" class="me-3"><i class="fab fa-facebook fa-lg"></i></a>
+                        <a href="#" class="me-3"><i class="fab fa-twitter fa-lg"></i></a>
+                        <a href="#" class="me-3"><i class="fab fa-linkedin fa-lg"></i></a>
                     </div>
                 </div>
-                <div>
-                    <h4 class="text-lg font-semibold mb-6 text-white">Conference</h4>
-                    <ul class="space-y-3 text-sm text-gray-400">
-                        <li><button onclick="showSection('program')" class="hover:text-accent transition text-left flex items-center"><i class="fas fa-chevron-right text-[10px] mr-2"></i> Scientific Program</button></li>
-                        <li><button onclick="showSection('abstracts')" class="hover:text-accent transition text-left flex items-center"><i class="fas fa-chevron-right text-[10px] mr-2"></i> Submit Abstract</button></li>
-                        <li><button onclick="showSection('registration')" class="hover:text-accent transition text-left flex items-center"><i class="fas fa-chevron-right text-[10px] mr-2"></i> Registration Fee</button></li>
-                        <li><button onclick="showSection('sponsorship')" class="hover:text-accent transition text-left flex items-center"><i class="fas fa-chevron-right text-[10px] mr-2"></i> Sponsorship</button></li>
+                <div class="col-lg-3">
+                    <h5 class="fw-bold mb-3 text-white">Quick Links</h5>
+                    <ul class="list-unstyled text-secondary small">
+                        <li class="mb-2"><a href="#" onclick="showSection('program')">Scientific Program</a></li>
+                        <li class="mb-2"><a href="#" onclick="showSection('abstracts')">Submit Abstract</a></li>
+                        <li class="mb-2"><a href="#" onclick="showSection('registration')">Registration Fee</a></li>
+                        <li class="mb-2"><a href="#" onclick="showSection('sponsorship')">Sponsorship</a></li>
                     </ul>
                 </div>
-                <div>
-                    <h4 class="text-lg font-semibold mb-6 text-white">Contact Us</h4>
-                    <ul class="space-y-4 text-sm text-gray-400">
-                        <li class="flex items-start"><i class="fas fa-envelope mt-1 mr-3 text-accent"></i> info@ishg2026.com</li>
-                        <li class="flex items-start"><i class="fas fa-phone mt-1 mr-3 text-accent"></i> +91 987 654 3210</li>
-                        <li class="flex items-start"><i class="fas fa-map-marker-alt mt-1 mr-3 text-accent"></i> Dept of Anthropology,<br>Panjab University</li>
+                <div class="col-lg-4">
+                    <h5 class="fw-bold mb-3 text-white">Contact</h5>
+                    <ul class="list-unstyled text-secondary small">
+                        <li class="mb-2"><i class="fas fa-envelope text-accent me-2"></i> info@ishg2026.com</li>
+                        <li class="mb-2"><i class="fas fa-phone text-accent me-2"></i> +91 987 654 3210</li>
+                        <li class="mb-2"><i class="fas fa-map-marker-alt text-accent me-2"></i> Dept of Anthropology, Panjab University</li>
                     </ul>
                 </div>
             </div>
-            <div class="border-t border-gray-800 pt-8 text-center md:text-left text-xs text-gray-500 flex flex-col md:flex-row justify-between items-center">
-                <p>&copy; 2026 Indian Society of Human Genetics. All rights reserved.</p>
-                <div class="mt-4 md:mt-0">
-                    Designed for <span class="text-gray-300">Excellence</span>
-                </div>
+            <div class="border-top border-secondary border-opacity-25 mt-5 pt-4 d-flex flex-column flex-md-row justify-content-between align-items-center small text-secondary">
+                <p class="mb-2 mb-md-0">&copy; 2026 ISHG. All rights reserved.</p>
+                <p class="mb-0">Designed for Excellence</p>
             </div>
         </div>
     </footer>
 
-    <!-- JavaScript logic -->
+    <!-- Bootstrap Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
     <script>
-        // --- Navigation Logic ---
+        // Navigation Logic
         function showSection(sectionId) {
             // Hide all sections
             document.querySelectorAll('.page-section').forEach(section => {
-                section.classList.add('hidden-section');
+                section.classList.add('d-none-section');
             });
             
             // Show target section
-            document.getElementById(sectionId).classList.remove('hidden-section');
+            document.getElementById(sectionId).classList.remove('d-none-section');
             
             // Scroll to top
             window.scrollTo(0, 0);
             
             // Update Active Nav State
             document.querySelectorAll('.nav-link').forEach(link => {
-                link.classList.remove('text-primary', 'border-b-2', 'border-primary');
-                link.classList.add('text-gray-500', 'hover:text-primary');
+                link.classList.remove('active');
             });
             
             const activeLink = document.getElementById('nav-' + sectionId);
             if (activeLink) {
-                activeLink.classList.remove('text-gray-500', 'hover:text-primary');
-                activeLink.classList.add('text-primary', 'border-b-2', 'border-primary');
+                activeLink.classList.add('active');
+            }
+
+            // Close mobile menu if open
+            const navbarCollapse = document.getElementById('navbarNav');
+            if (navbarCollapse.classList.contains('show')) {
+                const bsCollapse = new bootstrap.Collapse(navbarCollapse);
+                bsCollapse.hide();
             }
         }
 
-        function toggleMobileMenu() {
-            const menu = document.getElementById('mobile-menu');
-            menu.classList.toggle('hidden');
-        }
-
-        // --- Tab Switching Logic (Program) ---
+        // Tab Switching Logic
         function switchTab(dayId) {
             // Hide all day content
-            document.querySelectorAll('.program-content').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.program-content').forEach(el => el.classList.add('d-none'));
             // Show selected day
-            document.getElementById('content-' + dayId).classList.remove('hidden');
+            document.getElementById('content-' + dayId).classList.remove('d-none');
 
             // Reset tab styles
-            document.querySelectorAll('.program-tab').forEach(tab => {
-                tab.classList.remove('text-primary', 'border-primary', 'bg-blue-50');
-                tab.classList.add('text-gray-500', 'border-transparent');
+            document.querySelectorAll('.tab-button').forEach(tab => {
+                tab.classList.remove('active');
             });
 
             // Set active tab style
-            const activeTab = document.getElementById('tab-' + dayId);
-            activeTab.classList.remove('text-gray-500', 'border-transparent');
-            activeTab.classList.add('text-primary', 'border-primary', 'bg-blue-50');
+            document.getElementById('tab-' + dayId).classList.add('active');
         }
 
-        // --- Modal Logic ---
-        function toggleModal(modalId) {
-            const modal = document.getElementById(modalId);
-            modal.classList.toggle('active');
-        }
-
-        // --- Countdown Timer Logic ---
+        // Countdown Timer Logic
         const conferenceDate = new Date("Feb 05, 2026 09:00:00").getTime();
 
         const timerInterval = setInterval(function() {
@@ -809,7 +847,7 @@
             }
         }, 1000);
 
-        // Initialize Home
+        // Initialize
         showSection('home');
     </script>
 </body>
